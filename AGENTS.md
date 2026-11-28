@@ -18,11 +18,11 @@ Metodología de desarrollo asistido por IA basada en Specification-Driven Develo
 | 02. Constitution | `sdd/constitution.md` | Principios de ingeniería del proyecto. |
 | 03. Context & Discovery | `sdd/context/`, `sdd/research.md` | Antecedentes, investigaciones, restricciones, riesgos y preguntas abiertas. |
 | 04. Specify & Clarify | `sdd/spec.md` | Requisitos y criterios de aceptación verificables. |
-| 05. Plan & Design | `sdd/plan.md`, `sdd/decisions.md` | Arquitectura, estrategia de pruebas, decisiones y trade-offs. |
+| 05. Plan & Design | `sdd/plan.md`, `sdd/decisions.md` | Arquitectura, estrategia de pruebas basada en requisitos y riesgos, decisiones y trade-offs. |
 | 06. Decompose | `sdd/tasks.md` | Tareas, dependencias, criterios de finalización y progreso. |
-| 07. Analyze | Revisión de consistencia | Coherencia entre requisitos, diseño y tareas. |
+| 07. Analyze | Revisión de consistencia | Coherencia entre requisitos, diseño y tareas, y evaluación de la efectividad de las pruebas propuestas. |
 | 08. Implement & Test | Código y pruebas | Implementación y validación incremental. |
-| 09. Validate | Evidencia de cumplimiento | Verificación de los requisitos. |
+| 09. Validate | Evidencia de cumplimiento | Verificación de los requisitos mediante evidencia asociada a los criterios de aceptación. |
 | 10. Deliver | `README.md` | Documentación operativa y entrega. |
 
 ### Workflow Rules
@@ -77,8 +77,16 @@ Metodología de desarrollo asistido por IA basada en Specification-Driven Develo
 ### Implementation & Validation
 
 - Implementar únicamente el alcance autorizado, respetando especificaciones, contratos y decisiones aprobadas.
-- Definir criterios de aceptación en Specification y la estrategia de pruebas en Planning.
-- Desarrollar y ejecutar pruebas incrementalmente, cubriendo casos exitosos, errores, límites y riesgos relevantes.
+- Definir criterios de aceptación verificables en Specification y diseñar durante Planning una estrategia de pruebas basada en dichos criterios, los requisitos y los riesgos del proyecto.
+- Contemplar en la estrategia de pruebas escenarios exitosos, negativos, casos límite, concurrencia, fallos, recuperación y regresiones cuando corresponda, sin limitar la validación al camino ideal de ejecución.
+- Identificar durante Planning los niveles de prueba apropiados, las condiciones de ejecución, los componentes reales y simulados, y los resultados observables que permitan demostrar el cumplimiento de los criterios de aceptación.
+- Evaluar críticamente durante Planning y Analyze si las pruebas propuestas serían capaces de detectar la ausencia, implementación parcial o implementación incorrecta del comportamiento que pretenden verificar. Identificar escenarios relevantes que podrían escapar a la estrategia de pruebas.
+- Incorporar las pruebas y verificaciones acordadas en las tareas de implementación, manteniendo su trazabilidad con los requisitos y criterios de aceptación correspondientes.
+- Desarrollar y ejecutar pruebas incrementalmente, verificando el comportamiento implementado y la preservación de las funcionalidades previamente validadas.
+- Validar los flujos críticos mediante pruebas de integración y end-to-end con los componentes reales relevantes para el comportamiento evaluado, evitando depender exclusivamente de mocks o verificaciones aisladas. Justificar las simulaciones utilizadas y reconocer las limitaciones de la evidencia obtenida.
+- Considerar técnicas complementarias, como pruebas de mutación, inyección de fallos, pruebas exploratorias y revisiones independientes, cuando la criticidad, complejidad o riesgos del proyecto lo justifiquen.
+- Durante Validate, relacionar cada criterio de aceptación con evidencia verificable de su cumplimiento, identificando las pruebas o verificaciones realizadas, sus resultados y sus limitaciones. Diferenciar los criterios satisfechos, incumplidos y no verificados.
+- No considerar la cantidad de pruebas, el porcentaje de cobertura de código ni la ejecución exitosa de una suite de pruebas como evidencia suficiente, por sí sola, del cumplimiento de los requisitos.
 - No alterar pruebas para ocultar defectos ni declarar resultados exitosos sin evidencia; comunicar verificaciones fallidas, incompletas o no ejecutadas y sus motivos.
 - Facilitar la revisión manual de los resultados, identificando los archivos modificados, el alcance implementado, las verificaciones realizadas y cualquier desviación respecto de lo aprobado.
 - Verificar que el README permita reproducir el despliegue, instalación, ejecución y pruebas desde un entorno limpio.
@@ -110,6 +118,7 @@ Metodología de desarrollo asistido por IA basada en Specification-Driven Develo
 - Mantener `README.md` como documentación viva del propósito, instalación, ejecución, pruebas y operación del proyecto.
 - Registrar el inicio de una tarea antes de modificar código.
 - Al finalizar una etapa o tarea, actualizar los artefactos afectados y registrar trabajo realizado, resultados de pruebas y asuntos pendientes, manteniendo coherencia entre los checklists, la etapa activa y la próxima acción.
+- Registrar la evidencia de cumplimiento de los criterios de aceptación en los artefactos acordados, preservando su trazabilidad con las pruebas y verificaciones correspondientes, sin duplicar innecesariamente la información.
 - Registrar las aprobaciones de propuestas, revisiones pendientes, aceptaciones humanas y checkpoints de versionamiento, diferenciando sus respectivos estados.
 - No confundir existencia de un documento con aprobación, aprobación de una propuesta con aceptación de su ejecución, implementación con validación, ni aceptación con versionamiento.
 - Al recuperar una sesión interrumpida, contrastar el estado documental con los cambios existentes en el repositorio, los checkpoints y los resultados de las pruebas antes de continuar.
